@@ -38,7 +38,7 @@ void APlayerCharacter::OnRep_PlayerState()
 
 void APlayerCharacter::InitAbilityActorInfo()
 {
-	AMyPlayerState* MyPlayerState =  GetPlayerState<AMyPlayerState>();
+	AMyPlayerState* MyPlayerState = GetPlayerState<AMyPlayerState>();
 	if(MyPlayerState)
 	{
 		MyPlayerState->GetAbilitySystemComponent()->InitAbilityActorInfo(MyPlayerState,this);
