@@ -25,10 +25,15 @@ void AMyHUD::InitOverlay(APlayerController* PC, APlayerState* PS, UAbilitySystem
 	UUserWidget* Widget = CreateWidget<UUserWidget>(GetWorld(), OverlayWidgetClass);
 	OverlayWidget = Cast<UMyUserWidget>(Widget);
 	
+	// Get WidgetController
 	const FWidgetControllerParams WidgetControllerParams(PC, PS, ASC, AS);
 	UOverlayWidgetController* WidgetController = GetOverlayWidgetController(WidgetControllerParams);
 	
+	// Bind WidgetController
 	OverlayWidget->SetWidgetController(WidgetController);
+	
+	// Broadcast
+	WidgetController->BroadcastInitialValues();
 	
 	Widget->AddToViewport();
 }
