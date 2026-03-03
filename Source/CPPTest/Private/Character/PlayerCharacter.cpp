@@ -5,7 +5,9 @@
 
 #include "AbilitySystemComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Player/MyPlayerController.h"
 #include "Player/MyPlayerState.h"
+#include "UI/HUD/MyHUD.h"
 
 APlayerCharacter::APlayerCharacter()
 {
@@ -44,5 +46,15 @@ void APlayerCharacter::InitAbilityActorInfo()
 		MyPlayerState->GetAbilitySystemComponent()->InitAbilityActorInfo(MyPlayerState,this);
 		AbilitySystemComponent = MyPlayerState->GetAbilitySystemComponent();
 		AttributeSet = MyPlayerState->GetAttributeSet();
+		
+		AMyPlayerController* MyPlayerController = Cast<AMyPlayerController>(GetController());
+		if(MyPlayerController)
+		{
+			AMyHUD* MyHUD = Cast<AMyHUD>(MyPlayerController->GetHUD());
+			if(MyHUD)
+			{
+				MyHUD->InitOverlay(MyPlayerController, MyPlayerState, AbilitySystemComponent, AttributeSet);
+			}
+		}
 	}
 }

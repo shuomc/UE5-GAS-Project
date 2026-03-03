@@ -21,8 +21,15 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly)
 	TObjectPtr<UObject> WidgetController;
+	
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void SetValue(float InPercent);
 
 protected:
+	
+	UPROPERTY(BlueprintReadWrite, Category = "UI")
+	TObjectPtr<UMaterialInstanceDynamic> DynamicMaterial;
+	
 	UFUNCTION(BlueprintImplementableEvent)
 	void WidgetControllerSet();
 };
