@@ -11,6 +11,8 @@ UOverlayWidgetController* AMyHUD::GetOverlayWidgetController(const FWidgetContro
 	 {   
 	 	OverlayWidgetController = NewObject<UOverlayWidgetController>(this, OverlayWidgetControllerClass);
 	 	OverlayWidgetController->SetWidgetControllerParams(WCPramas);
+	 	// BindCallbacks to broadcast value change to show on widget
+	 	OverlayWidgetController->BindCallbacksToDependencies();
 	 	
 	 	return OverlayWidgetController;
 	 }
